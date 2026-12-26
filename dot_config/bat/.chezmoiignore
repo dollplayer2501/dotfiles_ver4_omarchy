@@ -1,0 +1,9 @@
+.gitignore
+.chezmoiignore
+themes/neofusion.bat/.git
+themes/neofusion.bat/.github
+themes/neofusion.bat/.gitignore
+themes/neofusion.bat/LICENSE
+themes/neofusion.bat/README.md
+
+
