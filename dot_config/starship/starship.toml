@@ -1,0 +1,211 @@
+#
+# TODO: display tty and terminal name from fish function
+#
+
+add_newline         = false
+
+#
+# TODO:
+#  Regarding Mise, this might not actually address the issue in question, might it?
+#  [WARN] - (starship::utils): Executing command "/usr/bin/mise" timed out.
+#  [WARN] - (starship::utils): You can set command_timeout in your config to a higher value to allow longer-running commands to keep executing.
+command_timeout     = 3000
+
+
+#
+# Left format
+#
+#  Check `starship explain`
+#  See Unicode Box-drawing characters
+#  NOTE: In the first line, a single space has been intentionally added at the end.
+#
+
+format              = """
+[┬](#ff7f7f) $hostname [-](#7f3fbf) $localip [-](#7f3fbf) $username$sudo $fill$python$nodejs$lua 
+[├](#ff7f7f) $directory $git_status$git_branch$git_commit$git_state$git_metrics$mise
+[└](#ff7f7f)$character${custom.ranger}
+"""
+
+
+#
+# Right format
+#
+# right_format = "$python$nodejs$lua [┘](#ff7f7f)"
+
+
+#
+#
+#
+
+[fill]
+symbol              = '.'
+style               = '#7f3fbf'
+
+
+#
+#
+#
+
+[hostname]
+format              = '[$ssh_symbol](#7f3fbf)[$hostname](#7f3fbf)'
+ssh_only            = false
+ssh_symbol          = 'SSH '
+trim_at             = '.companyname.com'
+
+[localip]
+format              = '[$localipv4](#7f3fbf)'
+ssh_only            = false
+disabled            = false
+
+[username]
+format              = '[$user]($style)'
+style_user          = '#7f3fbf'
+style_root          = '#cc3980'
+show_always         = true
+disabled            = false
+
+[sudo]
+format              = ' [-](#7f3fbf) [$symbol]($style)'
+style               = '#cc3980'
+symbol              = 'sudo'
+disabled            = false
+
+[time]
+time_format         = '%a, %b %-d %Y, %H:%M:%S'
+format              = '[$time]($style)'
+style               = '#7f3fbf'
+use_12hr            = false
+disabled            = false
+
+[memory_usage]
+threshold           = -1
+format              = '[Ram:${ram_pct}]($style) [Swap:${swap_pct}]($style)'
+symbol              = ''
+style               = '#7f3fbf'
+disabled            = false
+
+[directory]
+format              = '[$read_only]($read_only_style)[$path]($style)'
+read_only           = 'read-only: '
+read_only_style     = 'bold #cc3980'
+style               = '#7f7fff'
+truncation_length   = 0
+truncate_to_repo    = false
+home_symbol         = '/home/dollplayer'
+
+[character]
+success_symbol      = '[🯁🯂🯃](bold #ff7f7f)'
+error_symbol        = '[🯁🯂🯃](bold #cc3980)'
+# The format string used before the text input if the shell is in vim normal mode.
+  vimcmd_symbol = '[<<<](red)'
+# The format string used before the text input if the shell is in vim replace_one mode.
+  vimcmd_replace_one_symbol = '[<<<](#7f3fbf)'
+# The format string used before the text input if the shell is in vim replace mode.
+  vimcmd_replace_symbol = '[<<<](#9999cc)'
+# The format string used before the text input if the shell is in vim replace mode.
+  vimcmd_visual_symbol = '[<<<](#9999cc)'
+
+
+#
+#
+#
+
+[python]
+format              = '([ [Python](#7f3fbf bold)${pyenv_prefix}${version}[$virtualenv](#ff7f7f)]($style))'
+version_format      = ' ${raw}'
+style               = '#7f3fbf'
+
+[nodejs]
+format              = '([ [Node](#7f3fbf bold)${version}]($style))'
+version_format      = ' ${raw}'
+style               = '#7f3fbf'
+
+[lua]
+format              = '([ [Lua](#7f3fbf bold)${version}]($style))'
+version_format	    = ' ${raw}'
+style               = '#7f3fbf'
+
+
+#
+#
+#
+
+[git_status]
+format              = '([\[$conflicted$stashed$deleted$renamed$modified$typechanged$staged$untracked/$ahead_behind\]]($style))'
+#
+conflicted          = '[=](#7f7fff)'
+stashed             = '[$](#7f7fff)'
+deleted             = '[✘](#7f7fff)'
+renamed             = '[»](#7f7fff)'
+modified            = '[!${count}](#7f7fff)'
+typechanged         = '[t](#7f7fff)'
+staged              = '+${count}'
+untracked           = '?${count}'
+#
+ahead               = '[⇡${count}](#ff7f7f)'
+behind              = '[⇣](#7f7fff)'
+#
+diverged            = '[⇕](#7f7fff)'
+up_to_date          = '[✓](#7f7fff)'
+#
+style               = '#7f3fbf'
+disabled            = false
+
+[git_branch]
+format              = '[\[](#7f3fbf)[$symbol$branch(:$remote_branch)]($style)[\]](#7f3fbf)'
+symbol              = ''
+style               = '#7f7fff'
+ignore_branches     = ['master', 'main']
+ignore_remotes      = ['origin', 'upstream']
+disabled            = false
+
+[git_commit]
+commit_hash_length  = 7
+tag_disabled        = false
+only_detached       = false
+format              = '([\[$hash$tag\]]($style))'
+style               = '#7f3fbf'
+disabled            = true
+
+[git_state]
+format              = '([\($state( $progress_current of $progress_total)\)]($style))'
+style               = 'bold #ff7f7f'
+disabled            = false
+
+[git_metrics]
+format              = '([\[](#7f3fbf)[+$added]($added_style)[/](#7f3fbf)[-$deleted]($deleted_style)[\]](#7f3fbf))'
+added_style         = '#7f7fff'
+deleted_style       = '#7f7fff'
+only_nonzero_diffs  = false
+ignore_submodules   = true
+disabled            = false
+
+[mise]
+#
+# TODO: 'vaild' is appearing. The cause has not yet been investigated.
+#
+format              = '([\[$symbol$health\]]($style))'
+symbol              = 'mise:'
+healthy_symbol	    = 'valid'
+unhealthy_symbol	  = 'invalid'
+style               = '#7f3fbf'
+disabled            = false
+
+
+#
+#
+#
+
+[custom.ranger]
+#
+# NOTE:
+#   This also relates to the configuration of Ranger and the Fish shell.
+#
+shell               = ['fish']
+command             = "echo $STARSHIP_SHELL_INDICATOR"
+when                = true
+style               = 'bold #ff7f7f'
+
+
+##
+
